@@ -61,7 +61,7 @@ section{padding:clamp(72px,10vw,140px) 0}
 
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;padding:120px 0 64px;background:var(--ink)}
-.hero .bg{position:absolute;inset:-6% 0 0 0;background:url(img/hero_jeju.webp) center 40%/cover;transform:scale(1.06);will-change:transform}
+.hero .bg{position:absolute;inset:-6% 0 0 0;background:#0a1633;transform:scale(1.06);will-change:transform}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,48,120,.25) 0%,rgba(10,22,51,.35) 40%,rgba(10,22,51,.92) 100%),linear-gradient(90deg,rgba(16,128,192,.55),rgba(88,24,128,.25) 60%,rgba(192,24,112,.35))}
 .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end}
 .hero .tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px)}
@@ -312,6 +312,7 @@ footer .mock{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 
 .hero .bgv{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1s;pointer-events:none}
 .hero .bgv.on{opacity:1}
+.hero .bg.fallback{background:url(img/hero_jeju.webp) center 40%/cover}
 .hero .bgv iframe{position:absolute;left:50%;top:50%;border:0;transform:translate(-50%,-50%)}
 .bgchip{position:absolute;z-index:3;right:24px;bottom:22px;display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100% - 48px));padding:7px 8px 7px 12px;border-radius:999px;background:rgba(10,22,51,.55);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);color:#fff;font-size:12px;overflow:hidden}
 .bgchip .dot{flex:none;width:7px;height:7px;border-radius:50%;background:#ff4fa3;animation:pulse 1.8s infinite}
@@ -340,7 +341,7 @@ footer .mock{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 </div>
 
 <section class="hero">
-  <div class="bg" id="herobg"><div class="bgv" id="bgv"><div id="bgplayer"></div></div></div>
+  <div class="bg" id="herobg"><div class="bgv" id="bgvA"><div id="bgpA"></div></div><div class="bgv" id="bgvB"><div id="bgpB"></div></div></div>
   <div class="bgchip" id="bgchip"><span class="dot"></span><span class="g" id="rtag">STARTUP MIX</span><b id="rtitle">제주 스타트업의 현장</b><button id="rnext" aria-label="다음 영상">다음 ›</button><a id="ryt" href="https://www.youtube.com/@STARTUPJEJU" target="_blank" rel="noopener" aria-label="유튜브에서 보기">↗</a><i id="rprog"></i></div>
   <div class="wrap">
     <div>
@@ -660,32 +661,32 @@ function drawer(o){document.getElementById('drawer').classList.toggle('open',!!o
    {id:'SvQPfcvmZfA',d:83,g:'회원사 · 먹(mukk)',t:'제주 흑보리 한 잔, 먹'},
    {id:'IqGr8w9Cwoo',d:97,g:'회원사 · 제주오름젓갈',t:'김치가 귀했던 제주, 밥상을 지킨 젓갈'}
   ];
-  var SEG=10,order=[],k=0,P=null,timer=null,t0=0;
+  var SEG=10,FADE=900,order=[],k=0,ready=0,cur=null,started=false,swapT=null,progT=null,t0=0;
+  var L={A:{el:document.getElementById('bgvA'),p:null,c:null},B:{el:document.getElementById('bgvB'),p:null,c:null}};
+  var bar=document.getElementById('rprog');
   function shuffle(){order=C.map(function(_,i){return i});for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=order[i];order[i]=order[j];order[j]=x;}k=0;}
-  var vid=document.getElementById('bgv'),bar=document.getElementById('rprog');
+  function pick(){if(k>=order.length)shuffle();return C[order[k++]];}
   function show(c){document.getElementById('rtag').textContent=c.g;document.getElementById('rtitle').textContent=c.t;document.getElementById('ryt').href='https://www.youtube.com/watch?v='+c.id;}
-  function next(){
-    if(!P)return; if(k>=order.length)shuffle();
-    var c=C[order[k++]],st=Math.floor(c.d*(0.1+Math.random()*0.6));
-    if(st+SEG>c.d)st=Math.max(0,c.d-SEG-1);
-    vid.classList.remove('on');
-    setTimeout(function(){show(c);P.loadVideoById({videoId:c.id,startSeconds:st,endSeconds:st+SEG});},350);
-  }
-
-  function fit(){var f=document.querySelector('#bgv iframe');if(!f)return;var h=document.querySelector('.hero'),W=h.clientWidth,H=h.clientHeight*1.08;var w=Math.max(W,H*16/9),hh=Math.max(H,W*9/16);f.style.width=Math.ceil(w*1.02)+'px';f.style.height=Math.ceil(hh*1.02)+'px';}
+  function fit(){var h=document.querySelector('.hero'),W=h.clientWidth,H=h.clientHeight*1.08,w=Math.max(W,H*16/9),hh=Math.max(H,W*9/16);document.querySelectorAll('.hero .bgv iframe').forEach(function(f){f.style.width=Math.ceil(w*1.02)+'px';f.style.height=Math.ceil(hh*1.02)+'px';});}
   window.addEventListener('resize',fit);
-  function tick(){var p=Math.min(1,(Date.now()-t0)/(SEG*1000));bar.style.width=(p*100)+'%';}
-  window.onYouTubeIframeAPIReady=function(){
-    shuffle();
-    P=new YT.Player('bgplayer',{playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,disablekb:1,iv_load_policy:3,fs:0},
-      events:{onReady:function(e){e.target.mute();fit();next();},
-        onStateChange:function(e){
-          if(e.data===1){vid.classList.add('on');t0=Date.now();clearInterval(timer);timer=setInterval(tick,100);}
-          if(e.data===0){clearInterval(timer);bar.style.width='100%';next();}
-        },
-        onError:function(){next();}}});
-  };
-  document.getElementById('rnext').onclick=function(){next();};
+  function other(n){return n==='A'?'B':'A';}
+  function prep(n){var c=pick(),st=Math.floor(c.d*(0.1+Math.random()*0.6));if(st+SEG+2>c.d)st=Math.max(0,c.d-SEG-2);L[n].c=c;L[n].pending=true;L[n].p.loadVideoById({videoId:c.id,startSeconds:st});}
+  function activate(n){
+    var o=other(n);L[n].pending=false;cur=n;started=true;show(L[n].c);
+    L[n].el.style.zIndex=2;L[o].el.style.zIndex=1;L[n].el.classList.add('on');
+    setTimeout(function(){L[o].el.classList.remove('on');try{L[o].p.pauseVideo();}catch(e){}},FADE+100);
+    t0=Date.now();clearInterval(progT);progT=setInterval(function(){bar.style.width=Math.min(100,(Date.now()-t0)/(SEG*10))+'%';},100);
+    clearTimeout(swapT);swapT=setTimeout(function(){prep(o);},(SEG-2)*1000);
+  }
+  function mk(n){
+    L[n].p=new YT.Player('bgp'+n,{playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,disablekb:1,iv_load_policy:3,fs:0},
+      events:{onReady:function(e){e.target.mute();fit();if(++ready===2)prep('A');},
+        onStateChange:function(e){if(e.data===1&&L[n].pending)activate(n);},
+        onError:function(){if(L[n].pending){L[n].pending=false;prep(n);}}}});
+  }
+  window.onYouTubeIframeAPIReady=function(){shuffle();mk('A');mk('B');};
+  document.getElementById('rnext').onclick=function(){if(cur){clearTimeout(swapT);prep(other(cur));}};
+  setTimeout(function(){if(!started)document.getElementById('herobg').classList.add('fallback');},8000);
   var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
 })();
 </script>
