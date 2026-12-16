@@ -308,6 +308,27 @@ footer .mock{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 .mpage .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 @media(max-width:900px){.sgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.sgrid{grid-template-columns:1fr 1fr;gap:12px}.scard h3{font-size:15.5px}.scard .bd{padding:12px 13px 14px}.scard p{font-size:12.5px}.mpage .pts{grid-template-columns:1fr}.mpage .shorts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
+.reel{position:relative;padding:10px 0 20px}
+.reel .rframe{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:4px solid rgba(255,255,255,.92);box-shadow:0 34px 70px -22px rgba(0,0,0,.7);transform:rotate(2deg);transition:transform .5s;background:#0a1633}
+.reel:hover .rframe{transform:rotate(0) translateY(-4px)}
+.reel .rposter{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .rvid{position:absolute;inset:0;opacity:0;transition:opacity .8s;pointer-events:none}
+.reel .rvid.on{opacity:1}
+.reel .rvid iframe{position:absolute;left:50%;top:50%;width:136%;height:136%;transform:translate(-50%,-50%);border:0}
+.reel .rshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,51,0) 55%,rgba(10,22,51,.8));pointer-events:none}
+.reel .rcap{position:absolute;left:16px;right:120px;bottom:16px;color:#fff;display:flex;flex-direction:column;gap:6px}
+.reel .rcap b{font-size:15px;line-height:1.35;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.reel .rtag{align-self:flex-start;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--magenta))}
+.reel .rbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18)}
+.reel .rbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--magenta))}
+.reel .rnext{position:absolute;right:12px;bottom:14px;border:1px solid rgba(255,255,255,.5);background:rgba(10,22,51,.55);color:#fff;font:inherit;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer}
+.reel .ryt{position:absolute;right:12px;top:12px;font-size:11px;font-weight:700;color:#fff;text-decoration:none;background:rgba(10,22,51,.55);padding:4px 9px;border-radius:999px}
+.reel .rmou{position:absolute;left:-6%;bottom:0;width:38%;aspect-ratio:4/3;margin:0;border-radius:14px;overflow:hidden;border:4px solid rgba(255,255,255,.9);box-shadow:0 20px 40px -16px rgba(0,0,0,.6);transform:rotate(-4deg)}
+.reel .rmou img{width:100%;height:100%;object-fit:cover}
+.reel .rmou figcaption{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:700;background:rgba(10,22,51,.75);padding:3px 8px;border-radius:6px;color:#fff}
+@media (min-width:901px){.hero .wrap{grid-template-columns:1fr 470px}.reel{align-self:center;margin-top:60px}}
+@media (max-width:900px){.reel{max-width:560px;padding-bottom:10px}.reel .rmou{width:32%;left:-2%}}
 </style>
 </head>
 <body>
@@ -336,12 +357,18 @@ footer .mock{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
       <p class="rv d2">2018년부터 제주의 스타트업이 모여 정보를 나누고, 함께 행사를 열고, 정책에 목소리를 냅니다. 회원사 100곳의 이야기가 이 화면에서 시작됩니다.</p>
       <div class="btns rv d3"><a class="cta" href="#join">회원 신청하기 →</a><a class="cta ghost" href="#members">회원사 둘러보기</a></div>
     </div>
-    <div class="stack rv d2">
-      <figure class="s1"><img src="img/mix24_crowd.webp" alt="STARTUP MIX 2024 단체 사진"><figcaption>STARTUP MIX 2024</figcaption></figure>
-      <figure class="s2"><img src="img/mix22_talk.webp" alt="STARTUP MIX 2022 토크"><figcaption>STARTUP MIX 2022</figcaption></figure>
-      <figure class="s3"><img src="img/mou.webp" alt="협약식"><figcaption>업무협약</figcaption></figure>
+    <div class="reel rv d2" id="reel">
+      <div class="rframe">
+        <img class="rposter" src="img/mix24_crowd.webp" alt="STARTUP MIX 2024">
+        <div class="rvid"><div id="reelplayer"></div></div>
+        <div class="rshade"></div>
+        <div class="rcap"><span class="rtag" id="rtag">STARTUP MIX</span><b id="rtitle">제주 스타트업의 현장</b></div>
+        <div class="rbar"><i id="rprog"></i></div>
+        <button class="rnext" id="rnext" aria-label="다음 영상">다음 ›</button>
+        <a class="ryt" id="ryt" href="https://www.youtube.com/@STARTUPJEJU" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+      </div>
     </div>
-  </div>
+    </div>
   <div class="scroll">SCROLL</div>
 </section>
 
@@ -627,6 +654,51 @@ function count(el){var to=+el.dataset.n,s=el.dataset.s||'',st=null,from=to>1000?
 var top_=document.getElementById('top'),bg=document.getElementById('herobg');
 addEventListener('scroll',function(){var y=scrollY;top_.classList.toggle('solid',y>40);if(y<innerHeight)bg.style.transform='scale(1.06) translateY('+y*.25+'px)'},{passive:true});
 function drawer(o){document.getElementById('drawer').classList.toggle('open',!!o)}
+</script>
+
+<script>
+(function(){
+  var C=[
+   {id:'coeRJN1WVfQ',d:239,g:'STARTUP MIX 2024',t:'제주 스타트업믹스 2024 스케치'},
+   {id:'DHYcidS4HQw',d:239,g:'STARTUP MIX 2024',t:'제주스타트업믹스 2024 오프닝'},
+   {id:'Nuxo3yY-rDY',d:181,g:'STARTUP MIX 2024',t:'2024 제주스타트업믹스 오프닝'},
+   {id:'h-q4KCrPDIc',d:169,g:'STARTUP MIX 2024',t:'제주스타트업믹스 2024 폐회식'},
+   {id:'Xy7VI-6bReU',d:511,g:'STARTUP MIX 2022',t:'제주스타트업믹스 2022 하이라이트'},
+   {id:'Jm0_SNEglPQ',d:253,g:'STARTUP MIX 2021',t:'2021 제주스타트업믹스 현장 스케치'},
+   {id:'lrY9UbKHXY4',d:138,g:'STARTUP MIX 2021',t:'제주스타트업믹스 2021 오프닝'},
+   {id:'a5cOJmSwEj0',d:152,g:'since 2017',t:'제주 스타트업믹스의 기억'},
+   {id:'ADmsX01GWmg',d:142,g:'JSA 회원사',t:'2024 제주스타트업협회 회원사'},
+   {id:'09IyWm8aRPA',d:240,g:'JSA',t:'제주스타트업협회 1주년 기념 파티'},
+   {id:'2fXK4VgntxU',d:100,g:'회원사 · 제주온',t:'제주에서 자라고, 연구하고, 만듭니다'},
+   {id:'R27OAW6_HJc',d:58,g:'회원사 · 이지태스크',t:'일자리가 아니라, 일거리로'},
+   {id:'SvQPfcvmZfA',d:83,g:'회원사 · 먹(mukk)',t:'제주 흑보리 한 잔, 먹'},
+   {id:'IqGr8w9Cwoo',d:97,g:'회원사 · 제주오름젓갈',t:'김치가 귀했던 제주, 밥상을 지킨 젓갈'}
+  ];
+  var SEG=9,order=[],k=0,P=null,timer=null,t0=0;
+  function shuffle(){order=C.map(function(_,i){return i});for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=order[i];order[i]=order[j];order[j]=x;}k=0;}
+  var vid=document.querySelector('#reel .rvid'),bar=document.getElementById('rprog');
+  function show(c){document.getElementById('rtag').textContent=c.g;document.getElementById('rtitle').textContent=c.t;document.getElementById('ryt').href='https://www.youtube.com/watch?v='+c.id;}
+  function next(){
+    if(!P)return; if(k>=order.length)shuffle();
+    var c=C[order[k++]],st=Math.floor(c.d*(0.1+Math.random()*0.6));
+    if(st+SEG>c.d)st=Math.max(0,c.d-SEG-1);
+    vid.classList.remove('on');
+    setTimeout(function(){show(c);P.loadVideoById({videoId:c.id,startSeconds:st,endSeconds:st+SEG});},350);
+  }
+  function tick(){var p=Math.min(1,(Date.now()-t0)/(SEG*1000));bar.style.width=(p*100)+'%';}
+  window.onYouTubeIframeAPIReady=function(){
+    shuffle();
+    P=new YT.Player('reelplayer',{playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,disablekb:1,iv_load_policy:3,fs:0},
+      events:{onReady:function(e){e.target.mute();next();},
+        onStateChange:function(e){
+          if(e.data===1){vid.classList.add('on');t0=Date.now();clearInterval(timer);timer=setInterval(tick,100);}
+          if(e.data===0){clearInterval(timer);bar.style.width='100%';next();}
+        },
+        onError:function(){next();}}});
+  };
+  document.getElementById('rnext').onclick=function(){next();};
+  var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+})();
 </script>
 </body>
 </html>
