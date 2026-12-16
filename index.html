@@ -1,140 +1,632 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>제주스타트업협회 회원가입 신청</title>
-<meta name="description" content="제주스타트업협회(JSA) 회원가입 신청 페이지입니다.">
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>제주스타트업협회 — 회원가입 신청</title>
 <meta property="og:title" content="제주스타트업협회 회원가입 신청">
 <meta property="og:description" content="제주에서 시작한 회사들이 서로를 키우는 곳. 지금 회원가입을 신청하세요.">
 <meta property="og:image" content="https://startupjeju.github.io/img/mix24_group.webp">
-<meta property="og:type" content="website">
 <link rel="icon" href="img/logo_mark.webp">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--blue:#1080c0;--navy:#083078;--violet:#581880;--pink:#c01870;--ink:#1a1d24;--sub:#5b6170;--line:#e4e7ee;--bg:#f6f8fb}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.6;word-break:keep-all}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800}
-.brand img{width:34px;height:34px;object-fit:contain}
-.brand small{display:block;font-size:10px;font-weight:600;color:var(--sub);letter-spacing:.08em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px;box-shadow:0 8px 20px rgba(16,128,192,.25)}
-.btn.s{padding:9px 16px;font-size:14px;box-shadow:none}
-.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy);box-shadow:none}
-.hero{position:relative;color:#fff;min-height:520px;display:flex;align-items:flex-end;background:#083078 url(img/hero_jeju.webp) center/cover}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,48,120,.15),rgba(8,24,60,.85))}
-.hero .wrap{position:relative;padding-bottom:56px;padding-top:80px}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);margin-bottom:14px}
-.hero h1{font-size:clamp(30px,5.4vw,52px);line-height:1.2;margin:0 0 14px;font-weight:800}
-.hero p{font-size:clamp(15px,2vw,18px);max-width:620px;margin:0 0 26px;opacity:.95}
-.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
-.hero .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.6)}
-.nums{background:var(--navy);color:#fff}
-.nums .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:26px 20px;text-align:center}
-.nums b{display:block;font-size:clamp(24px,4vw,34px);font-weight:800}
-.nums span{font-size:13px;opacity:.85}
-section{padding:64px 0}
-section.alt{background:var(--bg)}
-h2{font-size:clamp(24px,3.4vw,32px);margin:0 0 10px;font-weight:800}
-.lead{color:var(--sub);margin:0 0 30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
-.card i{display:inline-flex;width:42px;height:42px;border-radius:12px;align-items:center;justify-content:center;font-style:normal;font-size:22px;background:linear-gradient(135deg,#e6f2fb,#f2e8f8);margin-bottom:12px}
-.card h3{margin:0 0 6px;font-size:18px}
-.card p{margin:0;color:var(--sub);font-size:15px}
-.photos{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:28px}
-.photos img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
-.photos .col{display:grid;gap:12px}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 22px 22px 70px}
-.step::before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:20px;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
-.step h3{margin:0 0 4px;font-size:17px}
-.step p{margin:0;color:var(--sub);font-size:14px}
-.join{display:grid;grid-template-columns:1fr 260px;gap:24px;align-items:start}
-.formbox{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.formbox iframe{width:100%;height:1500px;border:0;display:block}
-.side{position:sticky;top:80px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
-.side img{width:180px;height:180px}
-.side p{font-size:14px;color:var(--sub);margin:8px 0 14px}
-footer{background:#0b1530;color:#c9d1e4;font-size:13px;padding:30px 0}
-footer b{color:#fff}
-@media (max-width:760px){
- .join{grid-template-columns:1fr}
- .side{position:static}
- .photos{grid-template-columns:1fr}
- .formbox iframe{height:1700px}
- .hero{min-height:480px}
+:root{
+  --blue:#1080c0; --teal:#1878a0; --sky:#50a8c8; --navy:#083078; --ink:#0a1633;
+  --purple:#581880; --magenta:#c01870;
+  --arc:linear-gradient(100deg,#1080c0 0%,#581880 55%,#c01870 100%);
+  --bg:#f6f7fb; --line:#e3e6ef; --mute:#5b6478;
+  --r:22px;
 }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:#fff;line-height:1.55;word-break:keep-all;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1200px,100% - 48px);margin:0 auto}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+.h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:10px 0 14px}
+.lead{font-size:clamp(16px,1.5vw,19px);color:var(--mute);max-width:640px}
+.grad{background:var(--arc);-webkit-background-clip:text;background-clip:text;color:transparent}
+section{padding:clamp(72px,10vw,140px) 0}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+/* header */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s,color .3s;color:#fff}
+.top.solid{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:18px;white-space:nowrap}
+.brand img{width:36px;height:36px;border-radius:50%;background:#fff}
+.brand small{display:block;font-size:9.5px;letter-spacing:.2em;font-weight:600;opacity:.7;margin-top:-2px}
+.nav{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:15px}
+.nav a{opacity:.86;position:relative}
+.nav a:hover{opacity:1}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--arc);transform:scaleX(0);transition:transform .25s}
+.nav a:hover::after{transform:scaleX(1)}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;background:var(--arc);color:#fff;box-shadow:0 8px 24px -10px rgba(192,24,112,.6);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(192,24,112,.75)}
+.cta.ghost{background:rgba(255,255,255,.12);box-shadow:none;border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;align-items:center;justify-content:center}
+.burger i,.burger i::before,.burger i::after{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;position:relative;content:""}
+.burger i::before{position:absolute;top:-6px}.burger i::after{position:absolute;top:6px}
+.drawer{position:fixed;inset:0;z-index:60;background:var(--ink);color:#fff;padding:90px 28px 28px;display:flex;flex-direction:column;gap:6px;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.drawer.open{transform:none}
+.drawer a{font-size:26px;font-weight:800;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.drawer .x{position:absolute;top:18px;right:18px;font-size:30px;width:48px;height:48px}
+.drawer .cta{margin-top:20px;justify-content:center;font-size:18px;padding:16px}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;padding:120px 0 64px;background:var(--ink)}
+.hero .bg{position:absolute;inset:-6% 0 0 0;background:url(img/hero_jeju.webp) center 40%/cover;transform:scale(1.06);will-change:transform}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,48,120,.25) 0%,rgba(10,22,51,.35) 40%,rgba(10,22,51,.92) 100%),linear-gradient(90deg,rgba(16,128,192,.55),rgba(88,24,128,.25) 60%,rgba(192,24,112,.35))}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px)}
+.hero .tag b{width:8px;height:8px;border-radius:50%;background:#ff4fa3;box-shadow:0 0 0 4px rgba(255,79,163,.25);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,79,163,0)}}
+.hero h1{font-size:clamp(42px,7.4vw,104px);line-height:1.02;letter-spacing:-.05em;font-weight:900;margin:22px 0 22px}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,#7fd3ff,#d9a6ff 55%,#ff8cc6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(16px,1.6vw,20px);opacity:.88;max-width:560px}
+.hero .btns{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.stack{position:relative;height:420px}
+.stack figure{position:absolute;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);border:4px solid rgba(255,255,255,.9);transition:transform .5s}
+.stack figure img{width:100%;height:100%;object-fit:cover}
+.stack figure figcaption{position:absolute;left:10px;bottom:10px;font-size:11px;font-weight:700;background:rgba(10,22,51,.75);padding:4px 8px;border-radius:6px}
+.stack .s1{width:78%;height:56%;right:0;top:0;transform:rotate(3deg)}
+.stack .s2{width:62%;height:46%;left:0;top:38%;transform:rotate(-4deg)}
+.stack .s3{width:46%;height:40%;right:4%;bottom:0;transform:rotate(2deg)}
+.stack:hover .s1{transform:rotate(0) translateY(-6px)}.stack:hover .s2{transform:rotate(0)}.stack:hover .s3{transform:rotate(0) translateY(6px)}
+.scroll{position:absolute;left:50%;bottom:18px;z-index:2;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;opacity:.7}
+
+/* numbers */
+.nums{background:var(--ink);color:#fff;padding:0}
+.nums .wrap{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.12)}
+.num{padding:40px 24px;border-right:1px solid rgba(255,255,255,.1)}
+.num:last-child{border-right:0}
+.num b{display:block;font-size:clamp(38px,5vw,64px);font-weight:900;letter-spacing:-.04em;line-height:1;background:linear-gradient(100deg,#7fd3ff,#d9a6ff 60%,#ff8cc6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num span{display:block;margin-top:10px;font-size:15px;opacity:.75}
+
+/* logo wall */
+.logos{padding:72px 0 80px;background:#fff;overflow:hidden}
+.logos .head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
+.marq{display:flex;gap:18px;width:max-content;animation:mq 46s linear infinite}
+.marq.rev{animation-direction:reverse;animation-duration:54s;margin-top:18px}
+.logos:hover .marq{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.lg{width:190px;height:104px;border-radius:18px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:16px 22px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.lg img{max-height:64px;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .3s,opacity .3s}
+.lg:hover{transform:translateY(-4px);box-shadow:0 18px 30px -18px rgba(8,48,120,.35);border-color:transparent}
+.lg:hover img{filter:none;opacity:1}
+.lg.tx{font-weight:800;font-size:15px;color:var(--navy);letter-spacing:-.02em;text-align:center;line-height:1.25}
+.lg.tx small{display:block;font-weight:500;color:var(--mute);font-size:11px;margin-top:4px}
+
+/* members */
+.members{background:var(--bg)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 30px}
+.chip{padding:10px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:14px;transition:all .2s}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:hover:not(.on){border-color:var(--blue);color:var(--blue)}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 16px;min-width:220px}
+.search input{border:0;outline:0;font:inherit;padding:10px 0;width:100%;background:transparent}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.mcard{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);text-align:left;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.mcard:hover{transform:translateY(-8px);box-shadow:0 30px 50px -28px rgba(8,48,120,.45)}
+.mcard .lo{height:150px;display:flex;align-items:center;justify-content:center;padding:26px;background:#fff;border-bottom:1px solid var(--line);position:relative}
+.mcard .lo img{max-height:96px;object-fit:contain;transition:transform .4s}
+.mcard:hover .lo img{transform:scale(1.06)}
+.mcard .lo .ph{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover}
+.mcard .bd{padding:18px 20px 20px}
+.mcard .dv{font-size:12px;font-weight:700;color:var(--blue)}
+.mcard h3{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:4px 0 6px}
+.mcard p{font-size:14px;color:var(--mute)}
+.mcard .more{margin-top:12px;font-size:13px;font-weight:700;color:var(--purple)}
+.mfoot{display:flex;justify-content:space-between;align-items:center;margin-top:28px;color:var(--mute);font-size:14px;gap:12px;flex-wrap:wrap}
+
+/* detail */
+.sheet{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,22,51,.55);backdrop-filter:blur(6px)}
+.sheet.open{display:flex;animation:fd .25s}
+@keyframes fd{from{opacity:0}}
+.sheet .card{background:#fff;border-radius:28px;width:min(860px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:.9fr 1.1fr;animation:up .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes up{from{transform:translateY(30px)}}
+.sheet .vis{background:var(--bg);display:flex;align-items:center;justify-content:center;padding:40px;min-height:320px;position:relative}
+.sheet .vis img{max-height:180px;object-fit:contain}
+.sheet .vis .badge{position:absolute;left:18px;top:18px;font-size:12px;font-weight:800;color:#fff;background:var(--arc);padding:6px 10px;border-radius:999px}
+.sheet .tx{padding:36px 34px}
+.sheet .tx h3{font-size:30px;font-weight:900;letter-spacing:-.03em;margin:6px 0 10px}
+.sheet .tx .one{font-size:18px;font-weight:600}
+.sheet dl{margin:22px 0;display:grid;grid-template-columns:96px 1fr;gap:10px 14px;font-size:14px}
+.sheet dt{color:var(--mute);font-weight:600}
+.sheet .note{font-size:12.5px;color:var(--mute);background:var(--bg);border-radius:12px;padding:12px 14px}
+.sheet .row{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.sheet .btn2{padding:11px 16px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:14px}
+.sheet .close{position:sticky;top:0;float:right;margin:-18px -14px 0 0;width:40px;height:40px;border-radius:50%;background:var(--bg);font-size:22px}
+
+/* events */
+.ev-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;margin-top:40px}
+.ev-big{position:relative;border-radius:28px;overflow:hidden;min-height:460px;color:#fff;display:flex;align-items:flex-end}
+.ev-big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.ev-big:hover img{transform:scale(1.05)}
+.ev-big::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 30%,rgba(10,22,51,.9))}
+.ev-big .in{position:relative;z-index:2;padding:32px}
+.badge2{display:inline-block;font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;background:#fff;color:var(--magenta)}
+.badge2.end{background:#e8eaf0;color:#68708a}
+.badge2.soon{background:var(--magenta);color:#fff}
+.badge2.ex{background:#ffd84d;color:#3a2a00;margin-right:4px}
+.exnote{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;font-weight:700;color:#7a5a00;background:#fff6cf;border:1px solid #f1dc8a;padding:7px 13px;border-radius:999px}
+.ev-big h3{font-size:clamp(26px,3vw,36px);font-weight:900;letter-spacing:-.03em;margin:14px 0 8px;line-height:1.2}
+.ev-list{display:flex;flex-direction:column;gap:14px}
+.ev{display:grid;grid-template-columns:86px 1fr auto;gap:18px;align-items:center;padding:18px 20px;border-radius:20px;border:1px solid var(--line);background:#fff;transition:transform .25s,box-shadow .25s,border-color .25s}
+.ev:hover{transform:translateX(6px);border-color:transparent;box-shadow:0 18px 34px -22px rgba(8,48,120,.45)}
+.ev .dt{text-align:center;border-right:1px solid var(--line);padding-right:14px}
+.ev .dt b{display:block;font-size:30px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.ev .dt span{font-size:12px;font-weight:700;color:var(--mute)}
+.ev h4{font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.ev p{font-size:13px;color:var(--mute);margin-top:4px}
+.ev .arrow{width:38px;height:38px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;transition:background .2s,color .2s}
+.ev:hover .arrow{background:var(--ink);color:#fff}
+
+/* dday */
+.dday{background:linear-gradient(160deg,#0a1633 0%,#0b2560 55%,#2a1356 100%);color:#fff;position:relative;overflow:hidden}
+.dday::after{content:"";position:absolute;width:720px;height:720px;right:-240px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(192,24,112,.35),transparent 65%)}
+.dday .lead{color:rgba(255,255,255,.72)}
+.dday .eyebrow{color:#7fd3ff}
+.dd-tabs{display:flex;gap:8px;margin:30px 0 22px;flex-wrap:wrap;position:relative;z-index:1}
+.dd-tabs button{padding:9px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.25);font-weight:700;font-size:14px;color:#fff}
+.dd-tabs button.on{background:#fff;color:var(--ink)}
+.dd{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative;z-index:1}
+.dc{border-radius:24px;padding:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);transition:transform .25s,background .25s}
+.dc:hover{transform:translateY(-6px);background:rgba(255,255,255,.1)}
+.dc .d{font-size:56px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.dc .d.hot{background:linear-gradient(100deg,#ff8cc6,#ffb36b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dc .org{font-size:13px;font-weight:700;color:#7fd3ff;margin-top:14px}
+.dc h4{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:6px 0 12px;line-height:1.35}
+.dc .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.dc .bar i{display:block;height:100%;background:var(--arc)}
+.dc .meta{display:flex;justify-content:space-between;font-size:12.5px;opacity:.7;margin-top:8px}
+
+/* mix */
+.mix{background:#fff}
+.years{display:flex;gap:6px;margin:30px 0 24px;overflow:auto;scrollbar-width:none}
+.years button{flex:none;padding:12px 18px;border-radius:14px;font-weight:900;font-size:20px;letter-spacing:-.03em;color:#9aa1b4;transition:color .2s,background .2s}
+.years button.on{color:var(--ink);background:var(--bg)}
+.mixstage{display:grid;grid-template-columns:1.3fr .7fr;gap:22px;min-height:440px}
+.mixstage .main{border-radius:28px;overflow:hidden;position:relative}
+.mixstage .main img{width:100%;height:100%;object-fit:cover;animation:kb 9s ease-out both}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.mixstage .main .cap{position:absolute;left:0;right:0;bottom:0;padding:26px;color:#fff;background:linear-gradient(transparent,rgba(10,22,51,.85))}
+.mixstage .main .cap b{font-size:46px;font-weight:900;letter-spacing:-.04em;display:block;line-height:1}
+.mixstage .side{display:flex;flex-direction:column;gap:22px}
+.mixstage .side figure{flex:1;border-radius:22px;overflow:hidden;min-height:180px;background:var(--bg)}
+.mixstage .side img{width:100%;height:100%;object-fit:cover}
+.mixstage .side .txt{flex:none;border-radius:22px;background:var(--bg);padding:22px}
+.mixstage .side .txt h4{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.mixstage .side .txt p{font-size:14px;color:var(--mute);margin-top:6px}
+
+/* news */
+.news{background:var(--bg)}
+.ngrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.nc{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.nc:hover{transform:translateY(-6px);box-shadow:0 26px 44px -28px rgba(8,48,120,.45)}
+.nc figure{aspect-ratio:16/10;overflow:hidden}
+.nc figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.nc:hover figure img{transform:scale(1.06)}
+.nc .bd{padding:20px 22px 24px}
+.nc .k{font-size:12px;font-weight:800;color:var(--magenta)}
+.nc h4{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:6px 0 8px;line-height:1.4}
+.nc time{font-size:13px;color:var(--mute)}
+
+/* join */
+.join{padding:0 0 clamp(72px,10vw,120px);background:var(--bg)}
+.joinbox{border-radius:36px;padding:clamp(40px,6vw,80px);background:var(--arc);color:#fff;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+.joinbox::after{content:"";position:absolute;right:-80px;bottom:-140px;width:420px;height:420px;background:url(img/logo_mark.webp) center/contain no-repeat;opacity:.16;filter:brightness(4) grayscale(1)}
+.joinbox h2{font-size:clamp(30px,4.4vw,56px);font-weight:900;letter-spacing:-.04em;line-height:1.1}
+.joinbox p{opacity:.9;margin-top:14px;font-size:17px;max-width:520px}
+.steps{display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+.steps div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.14);border-radius:16px;padding:14px 16px;font-weight:700}
+.steps div b{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--purple);display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.joinbox .cta{background:#fff;color:var(--ink);margin-top:26px;font-size:17px;padding:16px 26px}
+
+/* footer */
+footer{background:var(--ink);color:rgba(255,255,255,.7);padding:56px 0 40px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}
+footer .brand{color:#fff;margin-bottom:14px}
+footer h5{color:#fff;font-size:14px;margin-bottom:10px}
+footer a{display:block;padding:3px 0}
+footer .mock{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:12px;opacity:.75}
+
+/* responsive */
+@media (max-width:980px){
+  .nav,.top .cta.hd{display:none}.burger{display:flex}
+  .hero .wrap{grid-template-columns:1fr}.stack{height:300px;max-width:520px}
+  .nums .wrap{grid-template-columns:repeat(2,1fr)}.num:nth-child(2){border-right:0}.num{border-bottom:1px solid rgba(255,255,255,.1)}
+  .mgrid{grid-template-columns:repeat(2,1fr)}
+  .ev-grid,.mixstage,.joinbox{grid-template-columns:1fr}
+  .dd,.ngrid{grid-template-columns:1fr 1fr}
+  .sheet .card{grid-template-columns:1fr}.sheet .vis{min-height:200px}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .wrap{width:calc(100% - 36px)}
+  .top .wrap{height:62px}.brand{font-size:16px}.brand img{width:32px;height:32px}
+  .hero{padding-bottom:40px}.hero h1{margin:16px 0}
+  .stack{height:230px}
+  .num{padding:26px 16px}.num span{font-size:13px}
+  .mgrid{gap:12px}.mcard .lo{height:110px;padding:16px}.mcard .bd{padding:14px}.mcard h3{font-size:15.5px}.mcard p{font-size:12.5px}.mcard .more{display:none}
+  .search{min-width:0;width:100%;margin-left:0}
+  .ev-big{min-height:340px}.ev{grid-template-columns:64px 1fr;padding:14px}.ev .arrow{display:none}.ev .dt b{font-size:24px}
+  .dd,.ngrid{grid-template-columns:1fr}
+  .mixstage .side{flex-direction:row}.mixstage .side .txt{display:none}.mixstage .main .cap b{font-size:34px}
+  .lg{width:150px;height:84px}
+  footer .wrap{grid-template-columns:1fr}
+  .sheet{padding:0;align-items:flex-end}.sheet .card{border-radius:26px 26px 0 0;max-height:88vh}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* member samples (2026-12-08) */
+.samples{background:#fff}
+.spec{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px}
+.spec span{padding:9px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:13.5px}
+.spec span b{color:var(--blue)}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.scard{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:left;display:flex;flex-direction:column;cursor:pointer;transition:transform .3s,box-shadow .3s;font:inherit;color:inherit;padding:0}
+.scard:hover{transform:translateY(-6px);box-shadow:0 30px 50px -28px rgba(8,48,120,.45)}
+.scard .th{aspect-ratio:16/9;background:var(--bg);position:relative;overflow:hidden}
+.scard .th img{width:100%;height:100%;object-fit:cover}
+.scard .th .wip{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--mute);font-weight:700;font-size:14px;background:repeating-linear-gradient(135deg,#f3f6fc 0 14px,#eaf0fa 14px 28px)}
+.scard .th .play{position:absolute;right:10px;bottom:10px;background:rgba(10,22,51,.75);color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+.scard .bd{padding:16px 18px 18px}
+.scard .tag{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:var(--blue);border-radius:6px;padding:3px 8px}
+.scard .tag.wip{background:#8a93a8}
+.scard h3{font-size:17px;font-weight:800;margin:8px 0 4px}
+.scard p{font-size:13.5px;color:var(--mute)}
+.snote{margin-top:18px;font-size:13px;color:var(--mute)}
+.mpage{position:fixed;inset:0;z-index:80;background:#fff;overflow:auto;display:none}
+.mpage.open{display:block;animation:fd .25s}
+.mpage .bar{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.mpage .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.mpage .bar b{font-size:14px}
+.mpage .in{max-width:980px;margin:0 auto;padding:34px 20px 70px}
+.mpage .kick{font-size:12.5px;font-weight:800;color:var(--blue);letter-spacing:.04em}
+.mpage h1{font-size:clamp(26px,5.6vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.3;margin:8px 0 10px}
+.mpage .one{font-size:clamp(15.5px,3.8vw,18px);color:var(--mute);max-width:40em}
+.mpage .vbox{position:relative;width:100%;padding-bottom:56.25%;border-radius:18px;overflow:hidden;background:#000;margin-top:26px}
+.mpage .vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mpage .vbox.v{padding-bottom:177.78%;margin-top:0;border-radius:14px}
+.mpage .vlab{font-size:13px;color:var(--mute);margin-top:8px}
+.mpage .shorts{display:grid;grid-template-columns:repeat(2,minmax(0,270px));gap:18px;margin-top:22px;justify-content:center}
+.mpage .shorts .lab{font-weight:700;font-size:14px;margin-bottom:8px;text-align:center}
+.mpage h2{font-size:21px;font-weight:800;margin:40px 0 12px}
+.mpage .pts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mpage .pts div{background:var(--bg);border-radius:14px;padding:16px 18px;font-size:14.5px}
+.mpage .pts b{display:block;font-size:15.5px;margin-bottom:4px}
+.mpage .wipbox{margin-top:26px;border-radius:18px;padding:60px 20px;text-align:center;color:var(--mute);font-weight:700;background:repeating-linear-gradient(135deg,#f3f6fc 0 14px,#eaf0fa 14px 28px)}
+.mpage .basic{margin-top:34px;border:1px solid var(--line);border-radius:16px;padding:18px 20px;font-size:14px;color:var(--mute)}
+.mpage .basic b{color:var(--ink)}
+.mpage .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:900px){.sgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.sgrid{grid-template-columns:1fr 1fr;gap:12px}.scard h3{font-size:15.5px}.scard .bd{padding:12px 13px 14px}.scard p{font-size:12.5px}.mpage .pts{grid-template-columns:1fr}.mpage .shorts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
- <a class="brand" href="#top"><img src="img/logo_mark.webp" alt="제주스타트업협회 로고"><span>제주스타트업협회<small>JEJU STARTUP ASSOCIATION</small></span></a>
- <a class="btn s" href="#join">회원가입 신청</a>
-</div></header>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/logo_mark.webp" alt=""><span>제주스타트업협회<small>JEJU STARTUP ASSOCIATION</small></span></a>
+    <nav class="nav">
+      <a href="#members">회원사</a><a href="#dday">지원사업</a><a href="#mix">STARTUP MIX</a><a href="#news">소식</a><a href="#join">가입 안내</a>
+    </nav>
+    <a class="cta hd" href="#join">회원 신청 →</a>
+    <button class="burger" aria-label="메뉴" onclick="drawer(1)"><i></i></button>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <button class="x" onclick="drawer(0)" aria-label="닫기">×</button>
+  <a href="#members" onclick="drawer(0)">회원사</a><a href="#dday" onclick="drawer(0)">지원사업</a><a href="#mix" onclick="drawer(0)">STARTUP MIX</a><a href="#news" onclick="drawer(0)">소식</a><a href="#join" onclick="drawer(0)">가입 안내</a>
+  <a class="cta" href="#join">회원 신청 →</a>
+</div>
 
-<main id="top">
-<div class="hero"><div class="wrap">
- <span class="tag">2027 회원 모집</span>
- <h1>제주에서 시작한 회사들이<br>서로를 키우는 곳</h1>
- <p>제주스타트업협회(JSA)는 2018년부터 제주의 스타트업과 예비창업자가 모여 정보를 나누고, 함께 행사를 열고, 제주 창업 생태계에 목소리를 내 왔습니다. 이제 함께하세요.</p>
- <div class="cta"><a class="btn" href="#join">회원가입 신청하기</a><a class="btn ghost" href="#why">협회가 하는 일</a></div>
-</div></div>
+<section class="hero">
+  <div class="bg" id="herobg"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag rv"><b></b>2026 제주스타트업위크 기록 공개</span>
+      <h1 class="rv d1">제주에서 시작한 회사들이<br><em>서로를 키우는 곳</em></h1>
+      <p class="rv d2">2018년부터 제주의 스타트업이 모여 정보를 나누고, 함께 행사를 열고, 정책에 목소리를 냅니다. 회원사 100곳의 이야기가 이 화면에서 시작됩니다.</p>
+      <div class="btns rv d3"><a class="cta" href="#join">회원 신청하기 →</a><a class="cta ghost" href="#members">회원사 둘러보기</a></div>
+    </div>
+    <div class="stack rv d2">
+      <figure class="s1"><img src="img/mix24_crowd.webp" alt="STARTUP MIX 2024 단체 사진"><figcaption>STARTUP MIX 2024</figcaption></figure>
+      <figure class="s2"><img src="img/mix22_talk.webp" alt="STARTUP MIX 2022 토크"><figcaption>STARTUP MIX 2022</figcaption></figure>
+      <figure class="s3"><img src="img/mou.webp" alt="협약식"><figcaption>업무협약</figcaption></figure>
+    </div>
+  </div>
+  <div class="scroll">SCROLL</div>
+</section>
 
-<div class="nums"><div class="wrap">
- <div><b>2018</b><span>창립</span></div>
- <div><b>100+</b><span>함께하는 회원사</span></div>
- <div><b>2019~</b><span>STARTUP MIX</span></div>
-</div></div>
+<section class="nums">
+  <div class="wrap">
+    <div class="num rv"><b data-n="2018">2018</b><span>창립 · 사단법인</span></div>
+    <div class="num rv d1"><b data-n="100" data-s="+">100+</b><span>함께하는 회원사</span></div>
+    <div class="num rv d2"><b data-n="796">796</b><span>회원사에 알린 지원·모집 공고</span></div>
+    <div class="num rv d3"><b data-n="6" data-s="회">6회</b><span>STARTUP MIX 기록 2019–2026</span></div>
+  </div>
+</section>
 
-<section id="why"><div class="wrap">
- <h2>회원이 되면</h2>
- <p class="lead">혼자 찾기 어려운 정보와 사람을, 협회에서 함께 찾습니다.</p>
- <div class="grid">
-  <div class="card"><i>📢</i><h3>지원사업·모집 공고</h3><p>기관의 지원사업과 모집 공고를 회원사에 빠르게 알려 드립니다.</p></div>
-  <div class="card"><i>🤝</i><h3>회원사 네트워크</h3><p>관광·식품·ICT·콘텐츠 등 여러 분야 대표들과 만나 협업을 찾습니다.</p></div>
-  <div class="card"><i>🎤</i><h3>STARTUP MIX와 행사</h3><p>제주 스타트업 축제 STARTUP MIX, 송년회 등 협회 행사에 함께합니다.</p></div>
-  <div class="card"><i>🏛️</i><h3>정책·제도 제안</h3><p>현장의 어려움을 모아 기관과 정책에 전달합니다.</p></div>
- </div>
- <div class="photos">
-  <img src="img/mix24_group.webp" alt="STARTUP MIX 2024 단체 사진" loading="lazy">
-  <div class="col"><img src="img/mix24_stage.webp" alt="STARTUP MIX 2024 무대" loading="lazy"><img src="img/mix22_talk.webp" alt="STARTUP MIX 2022 토크" loading="lazy"></div>
- </div>
-</div></section>
+<section class="logos">
+  <div class="wrap head">
+    <div><p class="eyebrow">Members &amp; Partners</p><h2 class="h2" style="font-size:clamp(24px,3vw,36px)">로고 하나하나가 제주의 회사입니다</h2></div>
+    <a class="cta" style="background:var(--ink)" href="#members">전체 회원사 →</a>
+  </div>
+  <div class="marq" id="mq1"></div>
+  <div class="marq rev" id="mq2"></div>
+</section>
 
-<section class="alt"><div class="wrap">
- <h2>가입 절차</h2>
- <p class="lead">신청서만 남겨 주시면 사무국이 연락드립니다.</p>
- <div class="steps">
-  <div class="step"><h3>신청서 작성</h3><p>아래 신청서에 성함·연락처·업체명을 남겨 주세요. 1분이면 됩니다.</p></div>
-  <div class="step"><h3>사무국 연락</h3><p>사무국이 전화로 가입 절차와 회비를 안내해 드립니다.</p></div>
-  <div class="step"><h3>가입 완료</h3><p>회원 단톡방과 공고 안내, 협회 행사에 함께하게 됩니다.</p></div>
- </div>
-</div></section>
+<section class="samples" id="samples">
+  <div class="wrap">
+    <p class="eyebrow rv">Member Story · 샘플</p>
+    <h2 class="h2 rv d1">회원사 소개, <span class="grad">영상과 한 페이지</span>로</h2>
+    <p class="lead rv d2">회원사 한 곳마다 소개 영상(가로 롱폼 + 세로 숏폼)과 소개 페이지를 함께 만듭니다. 아래는 협회 회원사 네 곳으로 미리 만든 샘플입니다 — 카드를 누르면 소개 페이지가 열립니다.</p>
+    <div class="spec rv d2"><span><b>롱폼</b> 1분 30초 이내</span><span><b>숏폼</b> 30초 이내</span><span><b>소개 페이지</b> 1쪽</span><span>= 견적서의 <b>기본형 소개영상</b> 1건</span></div>
+    <div class="sgrid" id="sgrid"></div>
+    <p class="snote">샘플 영상은 회원사 공식 안내를 바탕으로 제주그래퍼가 만들었습니다.</p>
+  </div>
+</section>
 
-<section id="join"><div class="wrap">
- <h2>회원가입 신청</h2>
- <p class="lead">예비창업자도 신청할 수 있습니다. 신청서가 보이지 않으면 <a href="https://docs.google.com/forms/d/e/1FAIpQLSfuXgmDVkDmlNqVioi2Wo4k5ePUHyfZ_5snVwu7CuUOl8CloA/viewform" target="_blank" rel="noopener">여기를 눌러 새 창에서 여세요</a>.</p>
- <div class="join">
-  <div class="formbox"><iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfuXgmDVkDmlNqVioi2Wo4k5ePUHyfZ_5snVwu7CuUOl8CloA/viewform?embedded=true" title="제주스타트업협회 회원가입 신청서" loading="lazy">불러오는 중…</iframe></div>
-  <aside class="side">
-   <img src="img/qr_jsa_join.svg" alt="이 페이지 QR 코드">
-   <p>이 페이지 QR 코드<br>휴대폰 카메라로 찍으면 바로 열립니다.</p>
-   <a class="btn s ghost" href="img/qr_jsa_join.png" download>QR 이미지 받기</a>
-  </aside>
- </div>
-</div></section>
-</main>
+<section class="members" id="members">
+  <div class="wrap">
+    <p class="eyebrow rv">Members</p>
+    <h2 class="h2 rv d1">회원사를 <span class="grad">찾고, 만나고, 연결</span>합니다</h2>
+    <p class="lead rv d2">분과와 이름으로 찾고, 카드를 누르면 회원사가 직접 쓴 소개와 서비스, 연락 방법이 열립니다.</p>
+    <div class="chips rv d2" id="chips">
+      <button class="chip on" data-f="all">전체</button>
+      <button class="chip" data-f="food">푸드 · 예술 · 공간</button>
+      <button class="chip" data-f="ict">ICT · 콘텐츠 · 컨설팅</button>
+      <button class="chip" data-f="tour">관광 · 생산 · 유통</button>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="q" placeholder="회사·서비스 이름" aria-label="회원사 검색"></label>
+    </div>
+    <div class="mgrid" id="mgrid"></div>
+    <div class="mfoot"><span id="mcount"></span><span>로고·이름은 협회 사이트 공개 목록에서 가져왔습니다.</span></div>
+  </div>
+</section>
 
-<footer><div class="wrap">
- <b>(사)제주스타트업협회</b> · Jeju Startup Association<br>
- 남겨 주신 정보는 회원가입 안내와 협회 연락에만 씁니다.
-</div></footer>
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()">
+  <div class="card">
+    <div class="vis"><span class="badge" id="sbadge"></span><img id="slogo" alt=""></div>
+    <div class="tx">
+      <button class="close" onclick="closeSheet()" aria-label="닫기">×</button>
+      <p class="eyebrow" id="sdiv"></p>
+      <h3 id="sname"></h3>
+      <p class="one" id="sone"></p>
+      <dl><dt>분과</dt><dd id="sdiv2"></dd><dt>서비스</dt><dd id="ssvc"></dd><dt>함께 하기</dt><dd>협업 · 납품 · 체험 문의</dd></dl>
+      <p class="note">시안 화면입니다. 실제로는 회원사가 <b>회원 신청서</b>에 적은 소개 글, 사진, 서비스 링크, 공개를 고른 연락처가 이 자리에 들어가고, 사무국이 확인한 뒤 공개됩니다.</p>
+      <div class="row"><a class="cta" href="#join">우리 회사도 올리기 →</a><button class="btn2" onclick="closeSheet()">목록으로</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="mpage" id="mpage" role="dialog" aria-modal="true">
+  <div class="bar"><div class="wrap"><b>회원사 소개 · 샘플</b><button class="btn2" onclick="closeMember()">← 회원사 목록</button></div></div>
+  <div class="in" id="mpin"></div>
+</div>
+
+<section class="dday" id="dday">
+  <div class="wrap">
+    <p class="eyebrow rv">Support programs</p>
+    <h2 class="h2 rv d1">마감이 가까운 공고부터</h2>
+    <p class="lead rv d2">사무국이 모아 올리는 지원사업·모집 공고를 마감일 순으로. 지난 공고는 따로 모입니다.</p>
+    <div class="dd-tabs rv d2" id="ddtabs"><button class="on" data-f="all">전체</button><button data-f="지원">지원</button><button data-f="모집">모집</button><button data-f="교육">교육 · 행사</button></div>
+    <div class="dd" id="dd"></div>
+    
+  </div>
+</section>
+
+<section class="mix" id="mix">
+  <div class="wrap">
+    <p class="eyebrow rv">STARTUP MIX archive</p>
+    <h2 class="h2 rv d1">흩어져 있던 <span class="grad">STARTUP MIX</span>,<br>한 곳에서 이어 봅니다</h2>
+    <p class="lead rv d2">지금은 연도마다 다른 메뉴에 나뉘어 있는 기록을 한 줄로 모읍니다. 연도를 눌러 보세요.</p>
+    <div class="years rv d2" id="years"></div>
+    <div class="mixstage rv d3" id="mixstage"></div>
+  </div>
+</section>
+
+<section class="news" id="news">
+  <div class="wrap">
+    <p class="eyebrow rv">News</p>
+    <h2 class="h2 rv d1">JSA 소식</h2>
+    <div class="ngrid">
+      <a class="nc rv" href="#"><figure><img src="img/mix24_group.webp" alt=""></figure><div class="bd"><span class="k">JSA 소식</span><h4>[2026제주스타트업위크] 강연자료 및 영상공유 안내</h4><time>2026-11-18</time></div></a>
+      <a class="nc rv d1" href="#"><figure><img src="img/mix24_hall.webp" alt=""></figure><div class="bd"><span class="k">JSA 소식</span><h4>[2026제주스타트업믹스] 전체행사 관련 모음</h4><time>2026-11-11</time></div></a>
+      <a class="nc rv d2" href="#"><figure><img src="img/speaker.webp" alt="" style="object-position:center 20%"></figure><div class="bd"><span class="k">회원사 뉴스</span><h4>[다자요] 규제 장벽 넘은 농촌 빈집 숙소, 한류 관광 거점으로</h4><time>2026-11-30</time></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="wrap">
+    <div class="joinbox rv">
+      <div>
+        <h2>다음 로고는<br>당신의 회사입니다</h2>
+        <p>신청서 한 장이면 됩니다. 남겨 주신 연락처로 사무국이 전화로 가입 절차를 안내해 드립니다. 예비창업자도 신청할 수 있습니다.</p>
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfuXgmDVkDmlNqVioi2Wo4k5ePUHyfZ_5snVwu7CuUOl8CloA/viewform" target="_blank" rel="noopener">회원 신청서 작성하기 →</a>
+        <div style="display:flex;gap:14px;align-items:center;margin-top:22px"><img src="img/qr_jsa_join.svg" alt="이 페이지 QR 코드" style="width:120px;height:120px;background:#fff;border-radius:12px;padding:6px"><span style="font-size:14px;opacity:.85">휴대폰 카메라로 찍으면<br>이 페이지가 열립니다.<br><a href="img/qr_jsa_join.png" download style="color:inherit">QR 이미지 받기</a></span></div>
+      </div>
+      <div class="steps">
+        <div><b>1</b>신청서 작성 · 개인정보 동의</div>
+        <div><b>2</b>사무국 연락 · 가입 안내</div>
+        <div><b>3</b>가입비 · 연회비 납부</div>
+        <div><b>4</b>회원사 소개 페이지 공개</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><a class="brand" href="#"><img src="img/logo_mark.webp" alt=""><span>제주스타트업협회<small>JEJU STARTUP ASSOCIATION</small></span></a>
+      <p>사단법인 제주스타트업협회<br>제주특별자치도 제주시 동문로9길 13-1 W360 2층</p></div>
+    <div><h5>협회</h5><a href="#">소개 · 연혁</a><a href="#join">가입 안내</a><a href="#">파트너사</a><a href="#">규제 · 정책 제안</a></div>
+    <div><h5>활동</h5><a href="#members">회원사</a><a href="#dday">지원사업 알림</a><a href="#mix">STARTUP MIX</a></div>
+    
+  </div>
+</footer>
+
+<div id="pre" hidden aria-hidden="true"><img id="i_hero_jeju" src="img/hero_jeju.webp" alt=""><img id="i_logo_mark" src="img/logo_mark.webp" alt=""><img id="i_m_chueok" src="img/m_chueok.webp" alt=""><img id="i_m_colorlab" src="img/m_colorlab.webp" alt=""><img id="i_m_doremi" src="img/m_doremi.webp" alt=""><img id="i_m_insphere" src="img/m_insphere.webp" alt=""><img id="i_m_isibo" src="img/m_isibo.webp" alt=""><img id="i_m_jeclean" src="img/m_jeclean.webp" alt=""><img id="i_m_kmecca" src="img/m_kmecca.webp" alt=""><img id="i_m_okkiwi" src="img/m_okkiwi.webp" alt=""><img id="i_m_safe" src="img/m_safe.webp" alt=""><img id="i_m_seers" src="img/m_seers.webp" alt=""><img id="i_m_somssi" src="img/m_somssi.webp" alt=""><img id="i_m_tansan" src="img/m_tansan.webp" alt=""><img id="i_mix19_poster" src="img/mix19_poster.webp" alt=""><img id="i_mix20_poster" src="img/mix20_poster.webp" alt=""><img id="i_mix20_talk" src="img/mix20_talk.webp" alt=""><img id="i_mix21_group" src="img/mix21_group.webp" alt=""><img id="i_mix21_stage" src="img/mix21_stage.webp" alt=""><img id="i_mix22_poster" src="img/mix22_poster.webp" alt=""><img id="i_mix22_talk" src="img/mix22_talk.webp" alt=""><img id="i_mix24_crowd" src="img/mix24_crowd.webp" alt=""><img id="i_mix24_group" src="img/mix24_group.webp" alt=""><img id="i_mix24_group2" src="img/mix24_group2.webp" alt=""><img id="i_mix24_hall" src="img/mix24_hall.webp" alt=""><img id="i_mix24_stage" src="img/mix24_stage.webp" alt=""><img id="i_mou" src="img/mou.webp" alt=""><img id="i_p_ckl" src="img/p_ckl.webp" alt=""><img id="i_p_hrd" src="img/p_hrd.webp" alt=""><img id="i_p_jba" src="img/p_jba.webp" alt=""><img id="i_p_jcgf" src="img/p_jcgf.webp" alt=""><img id="i_p_jdc" src="img/p_jdc.webp" alt=""><img id="i_p_kakao" src="img/p_kakao.webp" alt=""><img id="i_p_kcci" src="img/p_kcci.webp" alt=""><img id="i_p_mysc" src="img/p_mysc.webp" alt=""><img id="i_p_nextc" src="img/p_nextc.webp" alt=""><img id="i_p_wadiz" src="img/p_wadiz.webp" alt=""><img id="i_p_we" src="img/p_we.webp" alt=""><img id="i_speaker" src="img/speaker.webp" alt=""></div>
+<script>
+function I(n){var e=document.getElementById('i_'+n);return e?e.src:I(n)}
+var M=[
+ {n:'탄산오름',d:'tour',one:'프리미엄 제주 탄산수',svc:'제주 탄산수',img:'m_tansan'},
+ {n:'농업회사법인 이시보',d:'tour',one:'제주 전통 막걸리',svc:'전통주',img:'m_isibo'},
+ {n:'컬러랩제주',d:'food',one:'색채 전문 회사 · 뚜띠클로리',svc:'색채 디자인 · 라이프스타일',img:'m_colorlab'},
+ {n:'도레미컴퍼니',d:'ict',one:'제주에 기반을 둔 문화예술 기업',svc:'공연 · 문화예술',img:'m_doremi'},
+ {n:'인스피어',d:'ict',one:'예술과 디지털테크놀로지의 만남 · 제주기메',svc:'디지털 콘텐츠',img:'m_insphere'},
+ {n:'씨어스테크놀로지',d:'ict',one:'진료에 스마트를 더하다',svc:'헬스케어 기술',img:'m_seers'},
+ {n:'솜씨당',d:'tour',one:'일상을 채우는 취미공간',svc:'원데이클래스 · 키트',img:'m_somssi'},
+ {n:'제주오케이농원',d:'tour',one:'무농약 친환경 키위 재배',svc:'키위',img:'m_okkiwi',ph:1},
+ {n:'추억새김사진관',d:'food',one:'사진관 · 회원사 소개 글이 들어갈 자리',svc:'사진 촬영',img:'m_chueok'},
+ {n:'주식회사 제클린',d:'ict',one:'회원사 소개 글이 들어갈 자리',svc:'—',img:'m_jeclean'},
+ {n:'제주패스글로벌',d:'tour',one:'더세이프렌터카',svc:'렌터카',img:'m_safe'},
+ {n:'에스투비코',d:'food',one:'K-MECCA',svc:'K-컬처 공간',img:'m_kmecca'}
+];
+
+/* 회원사 소개 샘플 — 영상·소개 글은 제주그래퍼 숏제주 소개 페이지에 이미 공개된 내용 그대로 (2026-12-08) */
+var S=[
+ {k:'jejuon',n:'제주온 JEJUON',co:'(주)대한뷰티산업진흥원',dv:'관광 · 생산 · 유통',one:'제주에서 자라고, 제주에서 연구하고, 제주에서 만드는 화장품',img:'img/s_jejuon.webp',
+  lead:'화산의 흙에서 기른 울금, 농가에서 솎아 낸 작은 풋귤. 제주온의 화장품은 이 땅에서 시작합니다.',
+  L:{id:'2fXK4VgntxU',t:'제주에서 자라고, 연구하고, 만듭니다',len:'1분 40초'},
+  SH:[{id:'rRVEBRQXBKc',t:'제주에서 자란 초록 · 풋귤',len:'28초'},{id:'JPYyKdA4SRg',t:'제주에서 자란 노랑 · 울금',len:'26초'}],
+  P:[['직영 농장의 울금','화산의 흙 위, 직영 농장에서 유기농법으로 울금을 기릅니다.'],['솎아 낸 작은 풋귤','귤이 크게 자라도록 솎아 낸 풋귤을, 해마다 농가와 계약해 원료로 씁니다.'],['천연물 연구소','제주에 자생하는 자연물 100여 종을 원료로 모아 연구합니다.'],['제주 공장에서','국제 화장품 GMP(ISO22716) 인증을 받은 제주 공장에서 만듭니다.']],
+  links:[['공식몰 jejuon.kr','https://www.jejuon.kr'],['인스타그램','https://www.instagram.com/jejuon_official/']],
+  src:'회사·원료·공장 설명은 제주온 공식몰 안내 기준.'},
+ {k:'easytask',n:'이지태스크',co:'이지태스크',dv:'ICT · 콘텐츠 · 컨설팅',one:'일자리가 아니라, 일거리로 — AI가 일마다 맞는 사람을 찾아 팀이 됩니다',img:'img/s_easytask.webp',
+  lead:'이제 사람을 직함으로 뽑지 않습니다. AI가 일거리마다 그 일을 할 사람을 찾아, 필요한 만큼 팀이 됩니다.',
+  L:{id:'R27OAW6_HJc',t:'일자리가 아니라, 일거리로',len:'58초'},
+  SH:[{id:'XJSznaVaBgg',t:'대표 편 · 채용하지 말고, 일을 맡기세요',len:'27초'},{id:'6VtPIaP6Xys',t:'이루미 편 · 내 시간에, 내 경험으로',len:'29초'}],
+  P:[['요청서 한 장','앱 테스트, 확인 전화처럼 사람이 직접 해야 하는 일을 요청서에 적습니다.'],['평균 14분','업무 경험 데이터를 활용해 일거리에 맞는 이루미를 연결합니다.'],['필요한 만큼 팀','이루미가 실무를, PM이 진행과 결과 정리를 맡고, 대표는 핵심 일에 집중합니다.']],
+  links:[['이지태스크 바로가기','https://easytask.co.kr/']],
+  src:'평균 14분·AI 매칭·이루미·PM 역할은 이지태스크 공식 홈페이지 안내 기준.'},
+ {k:'mukk',n:'먹 (mukk)',co:'농업회사법인 (주)호연팜',dv:'농업 · 식품',one:'제주 토종 흑보리 「먹보리」로 만든 카페인 없는 한 잔',img:'img/s_mukk.webp',
+  lead:'논이 귀한 제주에서 쌀 대신 먹던 토종 흑보리, 먹보리. 씨앗을 이어 키우고 작두콩과 함께 볶아, 카페인 없는 한 잔으로 만듭니다.',
+  L:{id:'SvQPfcvmZfA',t:'제주 흑보리 한 잔, 먹',len:'1분 23초'},
+  SH:[{id:'_wA97TCfkqc',t:'쌀 대신이던 곡식',len:'27초'},{id:'IPUYo5bYIQQ',t:'하루 끝의 한 잔 · 먹 드립백',len:'22초'}],
+  P:[['이어 온 토종 씨앗','민간에서 해마다 받아 심어 온 토종 흑보리 씨앗을 이어받아, 직접 받은 씨앗으로 다시 심습니다.'],['애월의 돌담 밭','애월에서 직접 기른 먹보리에, 제주 송당 농가에서 거둔 먹보리를 함께 씁니다.'],['작두콩과 함께 깊게','먹보리와 작두콩을 볶고 섞습니다. 커피도, 커피 향도 넣지 않습니다.'],['카페인 없는 한 잔','드립백과 파우더로, 뜨겁게도 차갑게도 마십니다.']],
+  links:[['공식몰 mukk.co.kr','https://mukk.co.kr/'],['인스타그램','https://www.instagram.com/mukk_jeju_official/']],
+  src:'브랜드·원료·제품 설명은 mukk 공식몰 안내 기준.'},
+ {k:'oreum',n:'제주오름젓갈',co:'주식회사 제주오름젓갈',dv:'식품 · 제조',one:'김치가 귀했던 제주의 밥상을 지켜 온 젓갈 — 2대가 잇는 30년 가업',img:'img/s_oreum.webp',
+  lead:'부모님이 서른 해 넘게 담가 온 젓갈을 2대 신유선 대표가 이어받아, 꽃멜젓 분말 「제주다시」로 오늘의 식탁에 가져갑니다.',
+  L:{id:'IqGr8w9Cwoo',t:'김치가 귀했던 제주, 밥상을 지킨 젓갈',len:'1분 37초'},
+  SH:[{id:'a2G05-2ussM',t:'흑돼지엔 멜젓, 이제는 가루로',len:'23초'},{id:'vVsS-5njg3w',t:'김치 대신 젓갈, 제주 밥상 30년',len:'24초'}],
+  P:[['용암 동굴에서','1991년 1대 오름물산은 제주의 용암 동굴에서 젓갈을 오래 익혔습니다.'],['부모님의 젓갈','자리젓·멜젓·갈치속젓, 부모님이 서른 해 넘게 담가 온 맛입니다.'],['한림의 공장에서','동굴에서 쌓은 온도·습도의 경험을 새 공장에 이어, 같은 맛을 익힙니다.'],['꽃멜젓 분말, 제주다시','비양도 앞바다 꽃멸치로 담근 멜젓을 가루로 — 2026 대한민국 관광기념품 공모전 국무총리상.']],
+  links:[['공식 스마트스토어','https://smartstore.naver.com/jeju_oreum'],['로컬편의점','https://localconvenie.com/goods/view?no=272']],
+  src:'회사·연혁·제품 설명은 제주오름젓갈 공식 스마트스토어·로컬편의점 브랜드 소개, 수상은 보도(제주매일·플래텀) 기준.'}
+];
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function yt(id){return 'https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1'}
+(function(){
+  document.getElementById('sgrid').innerHTML=S.map(function(m){
+    return '<button class="scard" onclick="location.hash=\'member-'+m.k+'\'"><div class="th">'+(m.wip?'<div class="wip">🎬<span>영상 제작 중</span></div>':'<img src="'+m.img+'" alt="'+esc(m.n)+'" loading="lazy"><span class="play">▶ 영상 3편</span>')+'</div><div class="bd"><span class="tag'+(m.wip?' wip':'')+'">'+(m.wip?'제작 중':'기본형 소개영상 샘플')+'</span><h3>'+esc(m.n)+'</h3><p>'+(m.wip?'완성되면 소개 영상과 페이지가 들어갑니다':esc(m.one))+'</p></div></button>';
+  }).join('');
+})();
+function memberHTML(m){
+  if(m.wip) return '<p class="kick">JSA 회원사 · 소개 페이지 샘플</p><h1>'+esc(m.n)+'</h1><div class="wipbox">🎬 소개 영상을 만드는 중입니다<br><span style="font-weight:500;font-size:14px">완성되면 롱폼·숏폼 영상과 회사 소개가 이 페이지에 들어갑니다.</span></div><div class="basic"><b>기본형 소개영상 1건</b> = 롱폼 1분 30초 이내 + 숏폼 30초 이내 + 이 소개 페이지</div>';
+  var h='<p class="kick">JSA 회원사 · '+esc(m.dv)+'</p><h1>'+esc(m.n)+'</h1><p class="one">'+esc(m.lead)+'</p>';
+  h+='<div class="vbox"><iframe src="'+yt(m.L.id)+'" title="'+esc(m.L.t)+'" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="vlab">롱폼 · '+esc(m.L.t)+' · '+m.L.len+'</p>';
+  h+='<h2>세로 숏폼</h2><div class="shorts">'+m.SH.map(function(x){return '<div><p class="lab">'+esc(x.t)+' · '+x.len+'</p><div class="vbox v"><iframe src="'+yt(x.id)+'" title="'+esc(x.t)+'" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>'}).join('')+'</div>';
+  h+='<h2>회사 소개</h2><p class="one">'+esc(m.one)+' · '+esc(m.co)+'</p><div class="pts" style="margin-top:14px">'+m.P.map(function(p){return '<div><b>'+esc(p[0])+'</b>'+esc(p[1])+'</div>'}).join('')+'</div>';
+  h+='<div class="links">'+m.links.map(function(l){return '<a class="cta" href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'}).join('')+'</div>';
+  h+='<p class="vlab" style="margin-top:12px">'+esc(m.src)+' 영상 제작 제주그래퍼.</p>';
+  h+='<div class="basic"><b>기본형 소개영상 1건</b> = 롱폼 1분 30초 이내 + 숏폼 30초 이내 + 이 소개 페이지. 이 샘플은 숏폼을 2편 담았습니다.</div>';
+  return h;
+}
+function showMember(){
+  var k=(location.hash.match(/^#member-([a-z]+)/)||[])[1], pg=document.getElementById('mpage');
+  var m=S.filter(function(x){return x.k===k})[0];
+  if(!m){ if(pg.classList.contains('open')){pg.classList.remove('open');document.getElementById('mpin').innerHTML='';document.body.style.overflow='';} return; }
+  document.getElementById('mpin').innerHTML=memberHTML(m); pg.scrollTop=0; pg.classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeMember(){ if(/^#member-/.test(location.hash)){ history.replaceState(null,'',location.pathname+location.search+'#samples'); } showMember(); var t=document.getElementById('samples'); if(t)t.scrollIntoView(); }
+window.addEventListener('hashchange',showMember); showMember();
+var DV={food:'푸드 · 예술 · 공간',ict:'ICT · 콘텐츠 · 컨설팅',tour:'관광 · 생산 · 유통'};
+var P=[['p_wadiz','와디즈'],['p_jcgf','제주신용보증재단'],['p_jdc','JDC'],['p_kcci','제주상공회의소'],['p_jba','경제통상진흥원'],['p_kakao','카카오'],['p_mysc','MYSC'],['p_nextc','넥스트챌린지'],['p_ckl','제주콘텐츠코리아랩'],['p_hrd','인적자원개발위원회'],['p_we','WE ventures']];
+var TXT=['어니스트마케팅','웨이플러스','제주스퀘어','행복나무','다자요','구름(goorm)','빛의벙커','제주닷컴','잇더컴퍼니','바다쓰기','드론버스','제주그래퍼'];
+function lg(src,alt){return '<div class="lg"><img src="'+I(src)+'" alt="'+alt+'" loading="lazy"></div>'}
+function lt(t,s){return '<div class="lg tx"><span>'+t+'<small>'+(s||'회원사')+'</small></span></div>'}
+(function(){
+  var a=M.map(function(m){return lg(m.img,m.n)}).join('')+TXT.slice(0,6).map(function(t){return lt(t)}).join('');
+  var b=P.map(function(p){return lg(p[0],p[1])}).join('')+TXT.slice(6).map(function(t){return lt(t)}).join('');
+  document.getElementById('mq1').innerHTML=a+a; document.getElementById('mq2').innerHTML=b+b;
+})();
+var F='all',Q='';
+function renderM(){
+  var g=document.getElementById('mgrid'),h='',c=0;
+  M.forEach(function(m,i){
+    if(F!=='all'&&m.d!==F)return; if(Q&&(m.n+m.one+m.svc).indexOf(Q)<0)return; c++;
+    h+='<button class="mcard" onclick="openSheet('+i+')"><div class="lo">'+(m.ph?'<img class="ph" src="'+I(m.img)+'" alt="">':'<img src="'+I(m.img)+'" alt="">')+'</div><div class="bd"><span class="dv">'+DV[m.d]+'</span><h3>'+m.n+'</h3><p>'+m.one+'</p><span class="more">소개 보기 →</span></div></button>';
+  });
+  g.innerHTML=h||'<p style="color:var(--mute)">찾는 회원사가 없습니다.</p>';
+  document.getElementById('mcount').textContent='시안 예시 '+c+'곳 · 실제로는 회원사 100곳 전체';
+}
+document.getElementById('chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;F=b.dataset.f;[].forEach.call(this.querySelectorAll('.chip'),function(x){x.classList.toggle('on',x===b)});renderM()});
+document.getElementById('q').addEventListener('input',function(){Q=this.value.trim();renderM()});
+renderM();
+function openSheet(i){var m=M[i];
+  document.getElementById('slogo').src=I(m.img);document.getElementById('sname').textContent=m.n;
+  document.getElementById('sone').textContent=m.one;document.getElementById('sdiv').textContent=DV[m.d];document.getElementById('sdiv2').textContent=DV[m.d];
+  document.getElementById('ssvc').textContent=m.svc;document.getElementById('sbadge').textContent='JSA 회원사';
+  document.getElementById('sheet').classList.add('open')}
+function closeSheet(){document.getElementById('sheet').classList.remove('open')}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeSheet();drawer(0);if(document.getElementById('mpage').classList.contains('open'))closeMember()}});
+
+/* D-day — 공고 제목은 협회 기업대상 알림 게시판에서 */
+var D=[
+ {k:'모집',o:'제주콘텐츠진흥원',t:'도내 문화콘텐츠 분야 기업 및 인적자원 DB Pool 하반기 모집',s:'2026-11-25',e:'2026-12-11'},
+ {k:'교육',o:'벤처기업협회 제주지회',t:'제주관광테크 인재양성 프로젝트 성과공유회',s:'2026-12-02',e:'2026-12-09'},
+ {k:'모집',o:'제주더큰내일센터',t:'탐나는 인재 14기 모집',s:'2026-12-03',e:'2027-01-15'},
+ {k:'지원',o:'비즈니스인재경영원',t:'2026 제주 AX 해커톤 — 제주의 문제, AI로 풀다 (참가팀 모집)',s:'2026-12-02',e:'2026-12-19'},
+ {k:'교육',o:'제주한라대학교',t:'2026 제주AX 컨퍼런스',s:'2026-11-30',e:'2026-12-02'},
+ {k:'지원',o:'제주푸드테크협의회',t:'제주 푸드테크 산업 발전포럼',s:'2026-11-24',e:'2026-11-30'}
+];
+var DF='all';
+function day(s){var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2])}
+function renderD(){
+  var now=new Date();now.setHours(0,0,0,0);
+  var L=D.map(function(x){var e=day(x.e),s=day(x.s);return Object.assign({left:Math.round((e-now)/864e5),pct:Math.max(0,Math.min(100,(now-s)/(e-s)*100))},x)})
+   .filter(function(x){return DF==='all'||x.k===DF}).sort(function(a,b){var A=a.left<0?1e6-a.left:a.left,B=b.left<0?1e6-b.left:b.left;return A-B}).slice(0,3);
+  document.getElementById('dd').innerHTML=L.map(function(x){
+    var lab=x.left<0?'마감':(x.left===0?'D-DAY':'D-'+x.left);
+    return '<a class="dc" href="#"><div class="d '+(x.left>=0&&x.left<=7?'hot':'')+'">'+lab+'</div><div class="org">['+x.o+'] · '+x.k+'</div><h4>'+x.t+'</h4><div class="bar"><i style="width:'+x.pct+'%"></i></div><div class="meta"><span>'+x.s.slice(5).replace('-','.')+' 게시</span><span>~'+x.e.slice(2).replace(/-/g,'.')+'</span></div></a>'}).join('');
+}
+document.getElementById('ddtabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;DF=b.dataset.f;[].forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});renderD()});
+renderD();
+
+/* STARTUP MIX */
+var X=[
+ {y:'2019',m:'mix19_poster',a:'mix19_poster',b:null,t:'7개 기관이 함께 연 첫 STARTUP MIX',p:'제주더큰내일센터 · 제주대 링크사업단 · 제주창조경제혁신센터 등과 공동 주최',pos:'center top'},
+ {y:'2020',m:'mix20_talk',a:'mix20_poster',b:null,t:'LOCAL INNOVATION in PANDEMIC',p:'코로나 속에서도 온·오프라인으로 이어 간 해',pos:'center'},
+ {y:'2021',m:'mix21_stage',a:'mix21_group',b:null,t:'한 공간에 모인 제주 스타트업',p:'토크 · 전시 · 네트워킹, 운영진 단체 사진',pos:'center'},
+ {y:'2022',m:'mix22_talk',a:'mix22_poster',b:null,t:'이틀간의 스타트업 토크쇼',p:'11월 16–17일 · 유튜브 생중계',pos:'center'},
+ {y:'2024',m:'mix24_crowd',a:'mix24_stage',b:'mix24_group2',t:'REBOOTING 2025',p:'로컬 창업 토크 · 기관 성과공유회 · 네트워킹 데이',pos:'center'},
+ {y:'2026',m:'mix24_hall',a:'speaker',b:null,t:'2026 제주스타트업위크 · 믹스',p:'강연 자료와 영상을 한 페이지에 — 사진은 2024 기록으로 대신 넣은 예시',pos:'center'}
+];
+function renderX(i){
+  var x=X[i];
+  [].forEach.call(document.querySelectorAll('#years button'),function(b,j){b.classList.toggle('on',j===i)});
+  document.getElementById('mixstage').innerHTML='<div class="main"><img src="'+I(x.m)+'" alt="" style="object-position:'+x.pos+'"><div class="cap"><b>'+x.y+'</b>'+x.t+'</div></div><div class="side"><figure><img src="'+I(x.a)+'" alt="" style="object-position:center 25%"></figure>'+(x.b?'<figure><img src="'+I(x.b)+'" alt=""></figure>':'')+'<div class="txt"><h4>STARTUP MIX '+x.y+'</h4><p>'+x.p+'</p></div></div>';
+}
+document.getElementById('years').innerHTML=X.map(function(x,i){return '<button onclick="renderX('+i+')">'+x.y+'</button>'}).join('');
+renderX(4);
+
+/* motion */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+  var n=e.target.querySelector&&e.target.querySelector('[data-n]');if(n)count(n)}})},{threshold:.15});
+[].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
+function count(el){var to=+el.dataset.n,s=el.dataset.s||'',st=null,from=to>1000?to-40:0;
+  function f(t){if(!st)st=t;var k=Math.min(1,(t-st)/1200),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=v+s;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+var top_=document.getElementById('top'),bg=document.getElementById('herobg');
+addEventListener('scroll',function(){var y=scrollY;top_.classList.toggle('solid',y>40);if(y<innerHeight)bg.style.transform='scale(1.06) translateY('+y*.25+'px)'},{passive:true});
+function drawer(o){document.getElementById('drawer').classList.toggle('open',!!o)}
+</script>
 </body>
 </html>
