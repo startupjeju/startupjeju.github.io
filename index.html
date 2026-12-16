@@ -687,7 +687,7 @@ function drawer(o){document.getElementById('drawer').classList.toggle('open',!!o
   window.onYouTubeIframeAPIReady=function(){shuffle();mk('A');mk('B');};
   document.getElementById('rnext').onclick=function(){if(cur){clearTimeout(swapT);prep(other(cur));}};
   setTimeout(function(){if(!started)document.getElementById('herobg').classList.add('fallback');},8000);
-  var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+  /* 유튜브 재생 중지(광고 우려) — 자체 영상 파일로 교체 예정 */document.getElementById('herobg').classList.add('fallback');document.getElementById('bgchip').style.display='none';
 })();
 </script>
 </body>
