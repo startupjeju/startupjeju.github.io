@@ -313,7 +313,7 @@ footer .mock{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 .hero .bgv{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1s;pointer-events:none}
 .hero .bgv.on{opacity:1}
 .hero .bg.fallback{background:url(img/hero_jeju.webp) center 40%/cover}
-.hero .bgv iframe{position:absolute;left:50%;top:50%;border:0;transform:translate(-50%,-50%)}
+.hero video.bgv{width:100%;height:100%;object-fit:cover}
 .bgchip{position:absolute;z-index:3;right:24px;bottom:22px;display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100% - 48px));padding:7px 8px 7px 12px;border-radius:999px;background:rgba(10,22,51,.55);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);color:#fff;font-size:12px;overflow:hidden}
 .bgchip .dot{flex:none;width:7px;height:7px;border-radius:50%;background:#ff4fa3;animation:pulse 1.8s infinite}
 .bgchip .g{flex:none;font-weight:700;opacity:.8}
@@ -341,8 +341,8 @@ footer .mock{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 </div>
 
 <section class="hero">
-  <div class="bg" id="herobg"><div class="bgv" id="bgvA"><div id="bgpA"></div></div><div class="bgv" id="bgvB"><div id="bgpB"></div></div></div>
-  <div class="bgchip" id="bgchip"><span class="dot"></span><span class="g" id="rtag">STARTUP MIX</span><b id="rtitle">제주 스타트업의 현장</b><button id="rnext" aria-label="다음 영상">다음 ›</button><a id="ryt" href="https://www.youtube.com/@STARTUPJEJU" target="_blank" rel="noopener" aria-label="유튜브에서 보기">↗</a><i id="rprog"></i></div>
+  <div class="bg" id="herobg"><video class="bgv" id="bgvA" muted playsinline preload="auto"></video><video class="bgv" id="bgvB" muted playsinline preload="auto"></video></div>
+  <div class="bgchip" id="bgchip"><span class="dot"></span><span class="g" id="rtag">STARTUP MIX</span><b id="rtitle">제주 스타트업의 현장</b><button id="rnext" aria-label="다음 영상">다음 ›</button><a id="ryt" href="https://www.youtube.com/@STARTUPJEJU" target="_blank" rel="noopener" aria-label="유튜브에서 전체 영상 보기">전체 ↗</a><i id="rprog"></i></div>
   <div class="wrap">
     <div>
       <span class="tag rv"><b></b>2026 제주스타트업위크 기록 공개</span>
@@ -645,49 +645,43 @@ function drawer(o){document.getElementById('drawer').classList.toggle('open',!!o
 
 <script>
 (function(){
-  var C=[
-   {id:'coeRJN1WVfQ',d:239,g:'STARTUP MIX 2024',t:'제주 스타트업믹스 2024 스케치'},
-   {id:'DHYcidS4HQw',d:239,g:'STARTUP MIX 2024',t:'제주스타트업믹스 2024 오프닝'},
-   {id:'Nuxo3yY-rDY',d:181,g:'STARTUP MIX 2024',t:'2024 제주스타트업믹스 오프닝'},
-   {id:'h-q4KCrPDIc',d:169,g:'STARTUP MIX 2024',t:'제주스타트업믹스 2024 폐회식'},
-   {id:'Xy7VI-6bReU',d:511,g:'STARTUP MIX 2022',t:'제주스타트업믹스 2022 하이라이트'},
-   {id:'Jm0_SNEglPQ',d:253,g:'STARTUP MIX 2021',t:'2021 제주스타트업믹스 현장 스케치'},
-   {id:'lrY9UbKHXY4',d:138,g:'STARTUP MIX 2021',t:'제주스타트업믹스 2021 오프닝'},
-   {id:'a5cOJmSwEj0',d:152,g:'since 2017',t:'제주 스타트업믹스의 기억'},
-   {id:'ADmsX01GWmg',d:142,g:'JSA 회원사',t:'2024 제주스타트업협회 회원사'},
-   {id:'09IyWm8aRPA',d:240,g:'JSA',t:'제주스타트업협회 1주년 기념 파티'},
-   {id:'2fXK4VgntxU',d:100,g:'회원사 · 제주온',t:'제주에서 자라고, 연구하고, 만듭니다'},
-   {id:'R27OAW6_HJc',d:58,g:'회원사 · 이지태스크',t:'일자리가 아니라, 일거리로'},
-   {id:'SvQPfcvmZfA',d:83,g:'회원사 · 먹(mukk)',t:'제주 흑보리 한 잔, 먹'},
-   {id:'IqGr8w9Cwoo',d:97,g:'회원사 · 제주오름젓갈',t:'김치가 귀했던 제주, 밥상을 지킨 젓갈'}
-  ];
-  var SEG=10,FADE=900,order=[],k=0,ready=0,cur=null,started=false,swapT=null,progT=null,t0=0;
-  var L={A:{el:document.getElementById('bgvA'),p:null,c:null},B:{el:document.getElementById('bgvB'),p:null,c:null}};
-  var bar=document.getElementById('rprog');
+  var C=[{f:'clips/09IyWm8aRPA_1.mp4',id:'09IyWm8aRPA',g:'JSA',t:'제주스타트업협회 1주년 기념 파티'},
+   {f:'clips/09IyWm8aRPA_2.mp4',id:'09IyWm8aRPA',g:'JSA',t:'제주스타트업협회 1주년 기념 파티'},
+   {f:'clips/2fXK4VgntxU_1.mp4',id:'2fXK4VgntxU',g:'회원사 · 제주온',t:'제주에서 자라고, 연구하고, 만듭니다'},
+   {f:'clips/ADmsX01GWmg_1.mp4',id:'ADmsX01GWmg',g:'JSA 회원사',t:'2024 제주스타트업협회 회원사'},
+   {f:'clips/ADmsX01GWmg_2.mp4',id:'ADmsX01GWmg',g:'JSA 회원사',t:'2024 제주스타트업협회 회원사'},
+   {f:'clips/DHYcidS4HQw_1.mp4',id:'DHYcidS4HQw',g:'STARTUP MIX 2024',t:'제주스타트업믹스 2024 오프닝'},
+   {f:'clips/DHYcidS4HQw_2.mp4',id:'DHYcidS4HQw',g:'STARTUP MIX 2024',t:'제주스타트업믹스 2024 오프닝'},
+   {f:'clips/IqGr8w9Cwoo_1.mp4',id:'IqGr8w9Cwoo',g:'회원사 · 제주오름젓갈',t:'김치가 귀했던 제주, 밥상을 지킨 젓갈'},
+   {f:'clips/Jm0_SNEglPQ_1.mp4',id:'Jm0_SNEglPQ',g:'STARTUP MIX 2021',t:'2021 제주스타트업믹스 현장 스케치'},
+   {f:'clips/Jm0_SNEglPQ_2.mp4',id:'Jm0_SNEglPQ',g:'STARTUP MIX 2021',t:'2021 제주스타트업믹스 현장 스케치'},
+   {f:'clips/R27OAW6_HJc_1.mp4',id:'R27OAW6_HJc',g:'회원사 · 이지태스크',t:'일자리가 아니라, 일거리로'},
+   {f:'clips/SvQPfcvmZfA_1.mp4',id:'SvQPfcvmZfA',g:'회원사 · 먹(mukk)',t:'제주 흑보리 한 잔, 먹'},
+   {f:'clips/Xy7VI-6bReU_1.mp4',id:'Xy7VI-6bReU',g:'STARTUP MIX 2022',t:'제주스타트업믹스 2022 하이라이트'},
+   {f:'clips/Xy7VI-6bReU_2.mp4',id:'Xy7VI-6bReU',g:'STARTUP MIX 2022',t:'제주스타트업믹스 2022 하이라이트'},
+   {f:'clips/h-q4KCrPDIc_1.mp4',id:'h-q4KCrPDIc',g:'STARTUP MIX 2024',t:'제주스타트업믹스 2024 폐회식'}];
+  var SEG=10,FADE=900,order=[],k=0,cur=null,started=false,swapT=null,progT=null,t0=0;
+  var V={A:document.getElementById('bgvA'),B:document.getElementById('bgvB')},bar=document.getElementById('rprog');
   function shuffle(){order=C.map(function(_,i){return i});for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=order[i];order[i]=order[j];order[j]=x;}k=0;}
   function pick(){if(k>=order.length)shuffle();return C[order[k++]];}
   function show(c){document.getElementById('rtag').textContent=c.g;document.getElementById('rtitle').textContent=c.t;document.getElementById('ryt').href='https://www.youtube.com/watch?v='+c.id;}
-  function fit(){var h=document.querySelector('.hero'),W=h.clientWidth,H=h.clientHeight*1.08,w=Math.max(W,H*16/9),hh=Math.max(H,W*9/16);document.querySelectorAll('.hero .bgv iframe').forEach(function(f){f.style.width=Math.ceil(w*1.02)+'px';f.style.height=Math.ceil(hh*1.02)+'px';});}
-  window.addEventListener('resize',fit);
   function other(n){return n==='A'?'B':'A';}
-  function prep(n){var c=pick(),st=Math.floor(c.d*(0.1+Math.random()*0.6));if(st+SEG+2>c.d)st=Math.max(0,c.d-SEG-2);L[n].c=c;L[n].pending=true;L[n].p.loadVideoById({videoId:c.id,startSeconds:st});}
+  function prep(n){var v=V[n],c=pick();v._c=c;v._pending=true;v.src=c.f;v.currentTime=0;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
   function activate(n){
-    var o=other(n);L[n].pending=false;cur=n;started=true;show(L[n].c);
-    L[n].el.style.zIndex=2;L[o].el.style.zIndex=1;L[n].el.classList.add('on');
-    setTimeout(function(){L[o].el.classList.remove('on');try{L[o].p.pauseVideo();}catch(e){}},FADE+100);
+    var v=V[n],o=other(n);v._pending=false;cur=n;started=true;show(v._c);
+    v.style.zIndex=2;V[o].style.zIndex=1;v.classList.add('on');
+    setTimeout(function(){V[o].classList.remove('on');V[o].pause();},FADE+100);
     t0=Date.now();clearInterval(progT);progT=setInterval(function(){bar.style.width=Math.min(100,(Date.now()-t0)/(SEG*10))+'%';},100);
-    clearTimeout(swapT);swapT=setTimeout(function(){prep(o);},(SEG-2)*1000);
+    clearTimeout(swapT);swapT=setTimeout(function(){prep(o);},(SEG-1.5)*1000);
   }
-  function mk(n){
-    L[n].p=new YT.Player('bgp'+n,{playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,disablekb:1,iv_load_policy:3,fs:0},
-      events:{onReady:function(e){e.target.mute();fit();if(++ready===2)prep('A');},
-        onStateChange:function(e){if(e.data===1&&L[n].pending)activate(n);},
-        onError:function(){if(L[n].pending){L[n].pending=false;prep(n);}}}});
-  }
-  window.onYouTubeIframeAPIReady=function(){shuffle();mk('A');mk('B');};
+  ['A','B'].forEach(function(n){var v=V[n];
+    v.addEventListener('playing',function(){if(v._pending)activate(n);});
+    v.addEventListener('error',function(){if(v._pending){v._pending=false;prep(n);}});
+    v.addEventListener('ended',function(){if(cur===n&&!V[other(n)]._pending){clearTimeout(swapT);prep(other(n));}});
+  });
   document.getElementById('rnext').onclick=function(){if(cur){clearTimeout(swapT);prep(other(cur));}};
-  setTimeout(function(){if(!started)document.getElementById('herobg').classList.add('fallback');},8000);
-  /* 유튜브 재생 중지(광고 우려) — 자체 영상 파일로 교체 예정 */document.getElementById('herobg').classList.add('fallback');document.getElementById('bgchip').style.display='none';
+  setTimeout(function(){if(!started)document.getElementById('herobg').classList.add('fallback');},6000);
+  shuffle();prep('A');
 })();
 </script>
 </body>
