@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주스타트업협회 회원가입 신청</title>
+<meta name="description" content="제주스타트업협회(JSA) 회원가입 신청 페이지입니다.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="제주스타트업협회 회원가입 신청">
+<meta property="og:description" content="제주에서 시작한 회사들이 서로를 키우는 곳. 지금 회원가입을 신청하세요.">
+<meta property="og:image" content="https://jejugrapher.github.io/jsa/img/mix24_group.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/logo_mark.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--blue:#1080c0;--navy:#083078;--violet:#581880;--pink:#c01870;--ink:#1a1d24;--sub:#5b6170;--line:#e4e7ee;--bg:#f6f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.6;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800}
+.brand img{width:34px;height:34px;object-fit:contain}
+.brand small{display:block;font-size:10px;font-weight:600;color:var(--sub);letter-spacing:.08em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px;box-shadow:0 8px 20px rgba(16,128,192,.25)}
+.btn.s{padding:9px 16px;font-size:14px;box-shadow:none}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy);box-shadow:none}
+.hero{position:relative;color:#fff;min-height:520px;display:flex;align-items:flex-end;background:#083078 url(img/hero_jeju.webp) center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,48,120,.15),rgba(8,24,60,.85))}
+.hero .wrap{position:relative;padding-bottom:56px;padding-top:80px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);margin-bottom:14px}
+.hero h1{font-size:clamp(30px,5.4vw,52px);line-height:1.2;margin:0 0 14px;font-weight:800}
+.hero p{font-size:clamp(15px,2vw,18px);max-width:620px;margin:0 0 26px;opacity:.95}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.6)}
+.nums{background:var(--navy);color:#fff}
+.nums .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:26px 20px;text-align:center}
+.nums b{display:block;font-size:clamp(24px,4vw,34px);font-weight:800}
+.nums span{font-size:13px;opacity:.85}
+section{padding:64px 0}
+section.alt{background:var(--bg)}
+h2{font-size:clamp(24px,3.4vw,32px);margin:0 0 10px;font-weight:800}
+.lead{color:var(--sub);margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.card i{display:inline-flex;width:42px;height:42px;border-radius:12px;align-items:center;justify-content:center;font-style:normal;font-size:22px;background:linear-gradient(135deg,#e6f2fb,#f2e8f8);margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--sub);font-size:15px}
+.photos{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:28px}
+.photos img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
+.photos .col{display:grid;gap:12px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 22px 22px 70px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:20px;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step h3{margin:0 0 4px;font-size:17px}
+.step p{margin:0;color:var(--sub);font-size:14px}
+.join{display:grid;grid-template-columns:1fr 260px;gap:24px;align-items:start}
+.formbox{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.formbox iframe{width:100%;height:1500px;border:0;display:block}
+.side{position:sticky;top:80px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
+.side img{width:180px;height:180px}
+.side p{font-size:14px;color:var(--sub);margin:8px 0 14px}
+footer{background:#0b1530;color:#c9d1e4;font-size:13px;padding:30px 0}
+footer b{color:#fff}
+@media (max-width:760px){
+ .join{grid-template-columns:1fr}
+ .side{position:static}
+ .photos{grid-template-columns:1fr}
+ .formbox iframe{height:1700px}
+ .hero{min-height:480px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="brand" href="#top"><img src="img/logo_mark.webp" alt="제주스타트업협회 로고"><span>제주스타트업협회<small>JEJU STARTUP ASSOCIATION</small></span></a>
+ <a class="btn s" href="#join">회원가입 신청</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+ <span class="tag">2027 회원 모집</span>
+ <h1>제주에서 시작한 회사들이<br>서로를 키우는 곳</h1>
+ <p>제주스타트업협회(JSA)는 2018년부터 제주의 스타트업과 예비창업자가 모여 정보를 나누고, 함께 행사를 열고, 제주 창업 생태계에 목소리를 내 왔습니다. 이제 함께하세요.</p>
+ <div class="cta"><a class="btn" href="#join">회원가입 신청하기</a><a class="btn ghost" href="#why">협회가 하는 일</a></div>
+</div></div>
+
+<div class="nums"><div class="wrap">
+ <div><b>2018</b><span>창립</span></div>
+ <div><b>100+</b><span>함께하는 회원사</span></div>
+ <div><b>2019~</b><span>STARTUP MIX</span></div>
+</div></div>
+
+<section id="why"><div class="wrap">
+ <h2>회원이 되면</h2>
+ <p class="lead">혼자 찾기 어려운 정보와 사람을, 협회에서 함께 찾습니다.</p>
+ <div class="grid">
+  <div class="card"><i>📢</i><h3>지원사업·모집 공고</h3><p>기관의 지원사업과 모집 공고를 회원사에 빠르게 알려 드립니다.</p></div>
+  <div class="card"><i>🤝</i><h3>회원사 네트워크</h3><p>관광·식품·ICT·콘텐츠 등 여러 분야 대표들과 만나 협업을 찾습니다.</p></div>
+  <div class="card"><i>🎤</i><h3>STARTUP MIX와 행사</h3><p>제주 스타트업 축제 STARTUP MIX, 송년회 등 협회 행사에 함께합니다.</p></div>
+  <div class="card"><i>🏛️</i><h3>정책·제도 제안</h3><p>현장의 어려움을 모아 기관과 정책에 전달합니다.</p></div>
+ </div>
+ <div class="photos">
+  <img src="img/mix24_group.webp" alt="STARTUP MIX 2024 단체 사진" loading="lazy">
+  <div class="col"><img src="img/mix24_stage.webp" alt="STARTUP MIX 2024 무대" loading="lazy"><img src="img/mix22_talk.webp" alt="STARTUP MIX 2022 토크" loading="lazy"></div>
+ </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+ <h2>가입 절차</h2>
+ <p class="lead">신청서만 남겨 주시면 사무국이 연락드립니다.</p>
+ <div class="steps">
+  <div class="step"><h3>신청서 작성</h3><p>아래 신청서에 성함·연락처·업체명을 남겨 주세요. 1분이면 됩니다.</p></div>
+  <div class="step"><h3>사무국 연락</h3><p>사무국이 전화로 가입 절차와 회비를 안내해 드립니다.</p></div>
+  <div class="step"><h3>가입 완료</h3><p>회원 단톡방과 공고 안내, 협회 행사에 함께하게 됩니다.</p></div>
+ </div>
+</div></section>
+
+<section id="join"><div class="wrap">
+ <h2>회원가입 신청</h2>
+ <p class="lead">예비창업자도 신청할 수 있습니다. 신청서가 보이지 않으면 <a href="https://docs.google.com/forms/d/e/1FAIpQLSfuXgmDVkDmlNqVioi2Wo4k5ePUHyfZ_5snVwu7CuUOl8CloA/viewform" target="_blank" rel="noopener">여기를 눌러 새 창에서 여세요</a>.</p>
+ <div class="join">
+  <div class="formbox"><iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfuXgmDVkDmlNqVioi2Wo4k5ePUHyfZ_5snVwu7CuUOl8CloA/viewform?embedded=true" title="제주스타트업협회 회원가입 신청서" loading="lazy">불러오는 중…</iframe></div>
+  <aside class="side">
+   <img src="img/qr_jsa_join.svg" alt="이 페이지 QR 코드">
+   <p>이 페이지 QR 코드<br>휴대폰 카메라로 찍으면 바로 열립니다.</p>
+   <a class="btn s ghost" href="img/qr_jsa_join.png" download>QR 이미지 받기</a>
+  </aside>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <b>(사)제주스타트업협회</b> · Jeju Startup Association<br>
+ 남겨 주신 정보는 회원가입 안내와 협회 연락에만 씁니다.
+</div></footer>
+</body>
+</html>
